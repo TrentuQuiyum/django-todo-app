@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Todo List</h1>
+
+<form method="POST" style="margin-bottom:16px; display:flex; gap:8px; align-items:center;">
+  {% csrf_token %}
+  {{ form.title }}
+  <button type="submit">Add</button>
+</form>
+
+<ul style="padding-left:18px;">
+  {% for todo in todos %}
+    <li style="margin:8px 0;">
+      <strong>{{ todo.title }}</strong>
+      <span style="margin-left:8px;">
+{% if todo.completed %}
+  <span class="badge badge-success">Completed</span>
+{% else %}
+  <span class="badge badge-warning">Not completed</span>
+{% endif %}
+
+      </span>
+
+      <span style="margin-left:12px;">
+        <a href="{% url 'toggle_todo' todo.id %}">Toggle</a>
+        |
+        <a href="{% url 'delete_todo' todo.id %}" onclick="return confirm('Delete this todo?');">Delete</a>
+      </span>
+    </li>
+  {% empty %}
+    <li>No todos yet</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}
